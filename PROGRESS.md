@@ -16,24 +16,24 @@ Updated continuously so work can resume cleanly across sessions.
 
 - [x] Step A: Repository, remote (`airpilot`), macOS/Apple M4, MediaPipe 1.5.0, model checksum, and reference license audit.
 - [x] Backend architecture & core modules (`backend/*.py`): models, config, logging, settings persistence, CameraManager, HandTracker, LandmarkSource (replay/synthetic), GestureFeatures, OneEuroFilter2D + GestureRecognizer, GestureStateMachine, MacOSQuartzAdapter, ActionRouter, AirPilotEngine, WebSocketHub, FastAPI server.
-- [x] Scripts & CI: `scripts/download_model.py`, `scripts/run.py`, `scripts/record_replay.py`, `.github/workflows/ci.yml`.
-- [x] Backend verification: `ruff check` passed, `mypy backend` clean (16 files), `pytest` **45/45 passed**.
-- [x] Adversarial fixes caught by tests: closed fist never misclassified as pinch; pinch release clears stable pose immediately; post-swipe lockout prevents double-swipe inside one stroke; FSM checks `PINCH_HELD` before generic cooldown so held pinch never double-clicks; swipe suppressed while scrolling; scroll log throttled in event strip.
+- [x] Frontend Motion Instrument UI (`frontend/**`): AppShell, LiveStage (9 distinct visual states + sharp canvas overlay + conditional MJPEG preview), SessionControls, GestureStatus, ActionFeedback, ModeSelector, CalibrationPanel, GestureMapping, SensitivitySettings (collapsed Diagnostics), ConnectionAndPermissionStatus.
+- [x] Scripts & CI: `scripts/download_model.py`, `scripts/run.py`, `scripts/record_replay.py`, `scripts/build_report_pdf.py`, `.github/workflows/ci.yml`.
+- [x] Verification: `ruff check` passed, `mypy backend` clean (16 files), `pytest` **45/45 passed**, `tsc --noEmit` passed, `vitest --run` **6/6 passed**, `vite build` clean.
+- [x] Adversarial fixes caught by tests & screenshot review: closed fist never misclassified as pinch; pinch release clears stable pose immediately; post-swipe lockout prevents double-swipe inside one stroke; FSM checks `PINCH_HELD` before generic cooldown so held pinch never double-clicks; swipe suppressed while scrolling; scroll log throttled in event strip; `GestureMapping` corrected so Presenter Highlight maps to `Pinch` (matching FSM) instead of `Open palm`; custom rounded slider knobs; instant hardware-style finger/pinch LED updates; `prefers-reduced-motion` covers spinner too.
 - [x] Docs: `README.md`, `PROJECT_PLAN.md`, `ARCHITECTURE.md`, `TESTING.md`, `KNOWN_ISSUES.md`, `docs/PERMISSIONS.md`, `docs/REFERENCES.md`, `docs/adr/0001-*.md`, `docs/adr/0002-*.md`.
 
 ## In Progress
 
-- [ ] Frontend Motion Instrument UI (`frontend/**`) — owned by Frontend Product Engineer subagent.
+- [ ] Final screenshot refresh, 2-page A4 PDF report generation & visual page check, clean-clone run test, and `v1.0.0` release tag.
 
 ## Next Actions
 
-1. Receive Frontend subagent result, integrate, and inspect `frontend/dist/index.html`.
-2. Launch the running app on `127.0.0.1` (`--source replay` and `--source synthetic`), inspect `/health` and served assets, capture desktop (`1440×900`) and narrow (`860×720`) screenshots using the browser subagent, and visually critique every state.
-3. Run code review check (`coderabbit` / independent adversarial review pass), fix any findings.
-4. Generate and visually inspect the exact 2-page A4 PDF project report (`docs/AirPilot_Report.pdf`).
-5. Tag `v0.1.0` / push verified `main`, and verify clean-clone run instructions.
-6. Walk the owner through the physical MacBook camera check (one action at a time).
+1. Restart server on fresh commit, verify `/health` + served asset hash `index-DUx25gGW.js`, capture final screenshots.
+2. Run `scripts/build_report_pdf.py` at current commit SHA and visually inspect both rendered PNG pages.
+3. Verify clean-clone instructions inside a temp directory.
+4. Commit final screenshots/PDF/docs, push to `airpilot/main`, tag `v1.0.0`, and verify with `git ls-remote`.
+5. Ask the owner for the physical MacBook camera check (one action at a time).
 
 ## Last Verified Commit
 
-(pending first push below)
+`a85205d4de73c1c689cfa9e8699813031fbd18c1` (backend checkpoint; updating with frontend checkpoint below).

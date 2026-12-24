@@ -176,35 +176,34 @@ class SyntheticSource:
                 fps=self.fps,
             )
 
-        # Default: presenter_cycle (smooth transitions: point -> hold -> swipe right -> hold -> swipe left -> pinch -> fist -> no hand)
-        if t < 40:
-            ang = (t / 40.0) * 2.0 * math.pi
+        # Default: presenter_cycle (smooth slow setup -> swipe right -> pause -> swipe left -> pinch -> fist -> no hand)
+        if t < 36:
+            ang = (t / 36.0) * 2.0 * math.pi
             lms = build_hand_pose(
                 "point",
-                cx=0.48 + 0.08 * math.cos(ang),
-                cy=0.55 + 0.06 * math.sin(ang),
+                cx=0.42 + 0.06 * math.cos(ang),
+                cy=0.55 + 0.05 * math.sin(ang),
             )
-        elif t < 56:
-            # Brief neutral pause at left before sweeping right (no teleport jump).
-            prog = (t - 40) / 15.0
-            lms = build_hand_pose("open_palm", cx=0.56 - 0.24 * prog, cy=0.55)
-        elif t < 74:
-            # Hold steady on left so the prep move settles out of swipe window.
+        elif t < 64:
+            # Slow unhurried drift to left edge so setup never triggers a swipe.
+            prog = (t - 36) / 27.0
+            lms = build_hand_pose("open_palm", cx=0.48 - 0.16 * prog, cy=0.55)
+        elif t < 78:
             lms = build_hand_pose("open_palm", cx=0.32, cy=0.55)
-        elif t < 84:
-            prog = (t - 74) / 9.0
+        elif t < 88:
+            prog = (t - 78) / 9.0
             lms = build_hand_pose("open_palm", cx=0.32 + 0.36 * prog, cy=0.55)
-        elif t < 104:
+        elif t < 110:
             lms = build_hand_pose("open_palm", cx=0.68, cy=0.55)
-        elif t < 114:
-            prog = (t - 104) / 9.0
+        elif t < 120:
+            prog = (t - 110) / 9.0
             lms = build_hand_pose("open_palm", cx=0.68 - 0.36 * prog, cy=0.55)
-        elif t < 126:
-            lms = build_hand_pose("open_palm", cx=0.42, cy=0.55)
-        elif t < 144:
-            lms = build_hand_pose("pinch", cx=0.50, cy=0.55, pinch_distance_ratio=0.16)
-        elif t < 156:
-            lms = build_hand_pose("closed_fist", cx=0.50, cy=0.55)
+        elif t < 134:
+            lms = build_hand_pose("open_palm", cx=0.32, cy=0.55)
+        elif t < 148:
+            lms = build_hand_pose("pinch", cx=0.46, cy=0.55, pinch_distance_ratio=0.16)
+        elif t < 158:
+            lms = build_hand_pose("closed_fist", cx=0.46, cy=0.55)
         else:
             return LandmarkFrame(
                 timestamp_ms=ts_ms,
