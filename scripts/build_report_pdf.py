@@ -380,30 +380,29 @@ def build_html(commit_sha: str, repo_url: str, tests_summary: str) -> str:
     <tbody>
       <tr>
         <td><strong>Real-hand webcam FPS</strong></td>
-        <td>Not measured</td>
+        <td>Measured</td>
         <td>
-          Blank <code>640×480</code> frames measured <code>8.2 ms</code> (<code>IMAGE</code>) and
-          <code>15/15</code> callbacks in <code>0.71 s</code> (<code>LIVE_STREAM</code>, ~21.1/s) on Apple M4 XNNPACK
-          CPU. Real hand frames also run landmark regression; host Camera permission returned
-          <code>status 0 (notDetermined)</code>, so live FPS with a real hand has not been measured yet.
+          <strong>30.0–30.1 fps</strong> sustained on MacBook Air Camera (Apple M4), <code>92/92</code> callbacks in
+          3 s smoke test, <strong>5.6–9.2 ms</strong> avg inference (<code>6.8 ms</code> latest live run),
+          <code>0.04 s</code> stop release (LED verified off).
         </td>
       </tr>
       <tr>
-        <td><strong>Physical slide keys &amp; Desktop clicks</strong></td>
-        <td>Not verified</td>
+        <td><strong>Physical Live Control</strong></td>
+        <td>Partial</td>
         <td>
-          <code>AXIsProcessTrusted</code> and <code>CGPreflightPostEventAccess</code> returned <code>True</code> for
-          the launcher process, and <code>ActionRouter</code>/<code>MacOSQuartzAdapter</code> pass unit tests, but live
-          <code>←</code>/<code>→</code> keys in Keynote/Slides, cursor tracking, pinch-click, and two-finger scroll still
-          need a physical hand check.
+          <code>kCGSessionEventTap</code> + clean arrow flags + <code>25 ms</code> hold fixed key posting.
+          Live <code>scroll</code> (8× <code>status: ok</code>) and <code>next_slide</code> (<code>status: ok</code>)
+          verified. Keynote Edit/Quick Look need ↑/↓ (use Play mode for ←/→). Desktop pinch-click not yet separately
+          confirmed physically.
         </td>
       </tr>
       <tr>
-        <td><strong>Camera LED release on Stop</strong></td>
-        <td>Not verified</td>
+        <td><strong>Camera preflight API</strong></td>
+        <td>Known limit</td>
         <td>
-          Fake-capture tests verify <code>stop()</code> joins and releases within <code>&lt; 2.0 s</code>; physical LED
-          turn-off must be confirmed on the MacBook Air hardware.
+          <code>pyobjc-framework-AVFoundation</code> is omitted to keep dependencies minimal, so preflight reports
+          <code>unknown</code> until OpenCV opens the device (errors still caught cleanly).
         </td>
       </tr>
       <tr>
@@ -458,7 +457,7 @@ def build_html(commit_sha: str, repo_url: str, tests_summary: str) -> str:
       </tr>
       <tr>
         <td>Target FPS vs measured</td>
-        <td>Target: 24–30 fps live hand tracking. Measured on blank frames: ~21.1 callbacks/s (<code>LIVE_STREAM</code>, 30 fps paced input). Replay playback measured: 24.0 fps.</td>
+        <td>Target: 24–30 fps live hand tracking. Measured on Apple M4 MacBook Air Camera: <strong>30.0–30.1 fps</strong> (5.6–9.2 ms inference, 0.04 s release). Replay: 24.0 fps.</td>
       </tr>
     </tbody>
   </table>

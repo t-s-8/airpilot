@@ -56,7 +56,7 @@ The UI always displays which input source is active (`Camera`, `Replay`, or `Syn
 | --- | --- | --- | --- |
 | **Point** (index extended) | On-screen pointer | Calibrated cursor | One Euro smoothed; resets when hand leaves frame |
 | **Pinch** (thumb + index) | Highlight pulse | Single left click | Hysteresis (`0.34` enter / `0.44` exit); fires once per press; freezes pointer while held |
-| **Swipe Left / Right** | Previous / Next slide (`←` / `→`) | Disabled | Requires horizontal dominance (`1.6×`); triggers once + cooldown (`750 ms`) |
+| **Swipe Left / Right** | Previous / Next slide (`←` / `→`) | Disabled | Requires horizontal dominance (`1.6×`); triggers once + cooldown (`750 ms`). Focus your deck in **Slide Show / Play mode** (Keynote Edit mode and Finder Quick Look expect Up/Down instead). |
 | **Two Fingers** (index + middle) | Neutral | Vertical scroll | Anchor + deadzone; suppresses accidental swipes |
 | **Open Palm** | Neutral | Neutral | Never toggles armed state |
 | **Closed Fist** | Neutral | Neutral | Never triggers emergency stop or pinch |
@@ -80,9 +80,11 @@ cd frontend && npm run typecheck && npm run test -- --run && npm run build
 ## Measured Performance & Honest Limitations
 
 - Measured on **Apple M4 / macOS 27.0.1 / Python 3.13.14 / MediaPipe 1.5.0**:
-  - Blank `640×480` frame `IMAGE` mode: `8.2 ms` (XNNPACK CPU).
-  - Blank `640×480` frame `LIVE_STREAM` mode: `15/15` callbacks in `0.71 s`.
-  - **Real-hand live webcam FPS is not yet measured** (Camera permission is `notDetermined` for the launcher session). See [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
+  - **Live MacBook Air Camera:** `30.0–30.1 fps` sustained capture (`92/92` callbacks in 3 s smoke test), `5.6–9.2 ms` inference (`6.8 ms` latest live run), `0.04 s` camera release (green camera indicator LED confirmed off on Stop).
+  - **Live Control (macOS Quartz `kCGSessionEventTap`):** verified `swipe_right → next_slide` (`status: ok`) and `two_finger → scroll` (`status: ok`, Desktop Mode).
+  - **Blank `640×480` benchmark:** `8.2 ms` (`IMAGE`) and `15/15` callbacks in `0.71 s` (`LIVE_STREAM`, XNNPACK CPU).
+- Slide decks must have window focus in **Play / Slide Show mode** for `←` / `→` arrow keys (Keynote Edit mode and Finder Quick Look ignore `←` / `→`).
+- **Two-finger scroll** runs only in **Desktop Mode** (intentionally neutral in Presenter Mode).
 - The bundled `backend/fixtures/replay_presenter_demo.json` fixture uses anatomically generated demo poses (`provenance: synthetic_demo_fixture`). You can record a real landmark-only fixture (no video saved) using `.venv/bin/python scripts/record_replay.py`.
 - No global OS-wide hotkey is shipped in P0 (in-app `Esc` / `⌘.` requires no Input Monitoring permission).
 

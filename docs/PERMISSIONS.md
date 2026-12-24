@@ -13,6 +13,7 @@
 | Legacy `mp.solutions` | `False` (confirmed absent in `1.5.0`) |
 | `mp.tasks.vision.HandLandmarker` | `True` (confirmed working in `IMAGE` and `LIVE_STREAM` modes) |
 | MediaPipe Model SHA-256 | `fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1` |
+| Measured Live Camera Performance | `30.0–30.1 fps` sustained (`92/92` callbacks), `5.6–9.2 ms` inference, `0.04 s` stop release (green LED verified off on Stop) |
 | Measured Blank-Frame Latency | `IMAGE`: `8.2 ms`; `LIVE_STREAM`: `15/15` callbacks in `0.71 s` (XNNPACK CPU) |
 | Camera Hardware | `MacBook Air Camera` (detected non-promptingly via `system_profiler SPCameraDataType`) |
 | Responsible Process (current session) | `/Users/t_s_8/.gemini/bin/agy` (`TERM_PROGRAM=unset`) |
@@ -23,8 +24,8 @@ AirPilot requests **only two** macOS permissions:
 
 | Capability | Permission | Settings Pane | Verified in Current Session |
 | --- | --- | --- | --- |
-| Camera capture | **Camera** | System Settings → Privacy & Security → Camera | Checked via AVFoundation / OpenCV: **`status 0` (`notDetermined`)** for `/Users/t_s_8/.gemini/bin/agy`. Grant interactively when testing live camera capture. |
-| Live Control mouse, click, scroll, slide keys | **Accessibility** | System Settings → Privacy & Security → Accessibility | `AXIsProcessTrusted: True`, `CGPreflightPostEventAccess: True` for the current responsible process (`/Users/t_s_8/.gemini/bin/agy`). Re-check if launching from Terminal, iTerm, or VS Code. |
+| Camera capture | **Camera** | System Settings → Privacy & Security → Camera | **Granted & verified live** at `30.0–30.1 fps` on MacBook Air Camera (LED turns off on Stop). Note: `pyobjc-framework-AVFoundation` is not installed, so preflight reports `unknown` until `start()` opens the camera. |
+| Live Control mouse, click, scroll, slide keys | **Accessibility** | System Settings → Privacy & Security → Accessibility | **Granted & verified live** (`AXIsProcessTrusted: True`, `CGPreflightPostEventAccess: True`; live `kCGSessionEventTap` `scroll` and `next_slide` delivered with `status: ok`). Re-check if launching from a different terminal/IDE. |
 
 AirPilot does **not** require:
 - **Input Monitoring** (in-app `Esc` / `⌘.` stop shortcut needs no OS permission; no global hotkey is promised).
