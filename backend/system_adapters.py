@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import platform
 import subprocess
+import time
 from typing import Protocol
 
 from backend.models import ActionKind, AdapterResult, AdapterStatus
@@ -31,6 +32,10 @@ class SystemActionAdapter(Protocol):
     def press_key(self, key_code: int, action: ActionKind) -> AdapterResult: ...
 
 
+# Arrow virtual key codes needing clean navigation flags
+_ARROW_KEY_CODES = frozenset({123, 124, 125, 126})
+
+
 class MacOSQuartzAdapter:
     """Real macOS Quartz event adapter. Requires Accessibility permission for live events."""
 
@@ -44,6 +49,18 @@ class MacOSQuartzAdapter:
                 self._quartz = Quartz
             except ImportError:
                 self._available = False
+
+    def _event_source(self):
+        q = self._quartz
+        assert q is not None
+        return q.CGEventSourceCreate(q.kCGEventSourceStateHIDSystemState)
+
+    def _event_tap(self):
+        q = self._quartz
+        assert q is not None
+        # kCGSessionEventTap delivers synthetic user input reliably to the
+        # active frontmost GUI app session on modern macOS (Keynote, PowerPoint, browsers).
+        return q.kCGSessionEventTap
 
     def has_accessibility_permission(self) -> bool:
         if not self._available or self._quartz is None:
@@ -86,9 +103,9 @@ class MacOSQuartzAdapter:
             x = max(0.0, min(width - 1.0, norm_x * width))
             y = max(0.0, min(height - 1.0, norm_y * height))
             event = q.CGEventCreateMouseEvent(
-                None, q.kCGEventMouseMoved, (x, y), q.kCGMouseButtonLeft
+                self._event_source(), q.kCGEventMouseMoved, (x, y), q.kCGMouseButtonLeft
             )
-            q.CGEventPost(q.kCGHIDEventTap, event)
+            q.CGEventPost(self._event_tap(), event)
             return AdapterResult(
                 status=AdapterStatus.OK,
                 action=ActionKind.POINTER_MOVE,
@@ -116,15 +133,18 @@ class MacOSQuartzAdapter:
             )
         try:
             q = self._quartz
+            source = self._event_source()
+            tap = self._event_tap()
             point = self._last_mouse_point()
             down = q.CGEventCreateMouseEvent(
-                None, q.kCGEventLeftMouseDown, point, q.kCGMouseButtonLeft
+                source, q.kCGEventLeftMouseDown, point, q.kCGMouseButtonLeft
             )
             up = q.CGEventCreateMouseEvent(
-                None, q.kCGEventLeftMouseUp, point, q.kCGMouseButtonLeft
+                source, q.kCGEventLeftMouseUp, point, q.kCGMouseButtonLeft
             )
-            q.CGEventPost(q.kCGHIDEventTap, down)
-            q.CGEventPost(q.kCGHIDEventTap, up)
+            q.CGEventPost(tap, down)
+            time.sleep(0.015)
+            q.CGEventPost(tap, up)
             return AdapterResult(
                 status=AdapterStatus.OK,
                 action=ActionKind.CLICK,
@@ -160,9 +180,9 @@ class MacOSQuartzAdapter:
                     message="Scroll steady.",
                 )
             event = q.CGEventCreateScrollWheelEvent(
-                None, q.kCGScrollEventUnitPixel, 1, wheel_delta
+                self._event_source(), q.kCGScrollEventUnitPixel, 1, wheel_delta
             )
-            q.CGEventPost(q.kCGHIDEventTap, event)
+            q.CGEventPost(self._event_tap(), event)
             return AdapterResult(
                 status=AdapterStatus.OK,
                 action=ActionKind.SCROLL,
@@ -190,10 +210,24 @@ class MacOSQuartzAdapter:
             )
         try:
             q = self._quartz
-            down = q.CGEventCreateKeyboardEvent(None, key_code, True)
-            up = q.CGEventCreateKeyboardEvent(None, key_code, False)
-            q.CGEventPost(q.kCGHIDEventTap, down)
-            q.CGEventPost(q.kCGHIDEventTap, up)
+            source = self._event_source()
+            tap = self._event_tap()
+            down = q.CGEventCreateKeyboardEvent(source, key_code, True)
+            up = q.CGEventCreateKeyboardEvent(source, key_code, False)
+            if key_code in _ARROW_KEY_CODES:
+                # Strip any stale Cmd/Ctrl/Option/Shift modifiers while preserving arrow flags
+                # so slide apps (PowerPoint, Keynote, PDF viewers) treat it as a plain arrow press.
+                clean_flags = (
+                    q.kCGEventFlagMaskNumericPad | q.kCGEventFlagMaskSecondaryFn
+                )
+                q.CGEventSetFlags(down, clean_flags)
+                q.CGEventSetFlags(up, clean_flags)
+            else:
+                q.CGEventSetFlags(down, 0)
+                q.CGEventSetFlags(up, 0)
+            q.CGEventPost(tap, down)
+            time.sleep(0.025)
+            q.CGEventPost(tap, up)
             label = "Previous slide." if action == ActionKind.PREVIOUS_SLIDE else "Next slide."
             return AdapterResult(status=AdapterStatus.OK, action=action, message=label)
         except Exception:
