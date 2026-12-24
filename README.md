@@ -86,8 +86,17 @@ cd frontend && npm run typecheck && npm run test -- --run && npm run build
 - The bundled `backend/fixtures/replay_presenter_demo.json` fixture uses anatomically generated demo poses (`provenance: synthetic_demo_fixture`). You can record a real landmark-only fixture (no video saved) using `.venv/bin/python scripts/record_replay.py`.
 - No global OS-wide hotkey is shipped in P0 (in-app `Esc` / `⌘.` requires no Input Monitoring permission).
 
+## Screenshots
+
+*Captured from the running app using the Replay demo fixture (Simulation Mode):*
+
+![AirPilot Presenter view at 1440x900](docs/screenshots/presenter-1440x900.png)
+
+![AirPilot Presenter view at 860x720 narrow window](docs/screenshots/presenter-860x720.png)
+
 ## Docs
 
+- [docs/AirPilot_Report.pdf](docs/AirPilot_Report.pdf) — two-page A4 technical summary & tradeoffs report
 - [ARCHITECTURE.md](ARCHITECTURE.md) — data flow, module boundaries, state ownership, safety invariants
 - [TESTING.md](TESTING.md) — automated tests and manual physical verification checklist
 - [PROJECT_PLAN.md](PROJECT_PLAN.md) — P0 order and deferred P1/P2 scope

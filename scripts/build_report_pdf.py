@@ -32,7 +32,7 @@ def build_html(commit_sha: str, repo_url: str, tests_summary: str) -> str:
 <style>
   @page {{
     size: A4;
-    margin: 12mm 13mm 12mm 13mm;
+    margin: 9mm 11mm 9mm 11mm;
   }}
   * {{
     box-sizing: border-box;
@@ -43,8 +43,8 @@ def build_html(commit_sha: str, repo_url: str, tests_summary: str) -> str:
     background: #ffffff;
     color: #181917;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-    font-size: 9.1pt;
-    line-height: 1.38;
+    font-size: 9pt;
+    line-height: 1.28;
   }}
   .page {{
     page-break-after: always;
@@ -56,63 +56,63 @@ def build_html(commit_sha: str, repo_url: str, tests_summary: str) -> str:
   }}
   header {{
     border-bottom: 1.5px solid #181917;
-    padding-bottom: 6px;
-    margin-bottom: 10px;
+    padding-bottom: 4px;
+    margin-bottom: 6px;
   }}
   h1 {{
-    margin: 0 0 2px 0;
-    font-size: 17pt;
+    margin: 0 0 1px 0;
+    font-size: 15.5pt;
     font-weight: 700;
     letter-spacing: -0.02em;
   }}
   .subtitle {{
     font-family: "SF Mono", Menlo, ui-monospace, monospace;
-    font-size: 8.5pt;
+    font-size: 7.4pt;
     color: #464942;
   }}
   h2 {{
-    font-size: 10.2pt;
+    font-size: 9.5pt;
     font-weight: 700;
-    margin: 11px 0 4px 0;
-    padding-bottom: 2px;
+    margin: 5.5px 0 2.5px 0;
+    padding-bottom: 1px;
     border-bottom: 0.75px solid #c9ccc3;
-    letter-spacing: -0.005em;
   }}
   p {{
-    margin: 0 0 6px 0;
+    margin: 0 0 3px 0;
   }}
   ol {{
-    margin: 4px 0 7px 0;
-    padding-left: 17px;
+    margin: 2px 0 3px 0;
+    padding-left: 15px;
   }}
   li {{
-    margin-bottom: 3.5px;
+    margin-bottom: 1.5px;
   }}
   code, .mono {{
     font-family: "SF Mono", Menlo, ui-monospace, monospace;
-    font-size: 8.2pt;
+    font-size: 7.3pt;
     background: #f3f4f0;
-    padding: 0.5px 3px;
+    padding: 0 1.5px;
     border-radius: 2px;
   }}
   .worked-box {{
     border: 0.75px solid #b8bcb2;
     background: #f7f8f5;
-    padding: 6px 8px;
-    margin: 6px 0 8px 0;
-    font-size: 8.6pt;
+    padding: 3.5px 5.5px;
+    margin: 3.5px 0 4.5px 0;
+    font-size: 8.1pt;
+    line-height: 1.22;
     break-inside: avoid;
   }}
   table {{
     width: 100%;
     border-collapse: collapse;
-    margin: 5px 0 8px 0;
-    font-size: 8.3pt;
-    line-height: 1.3;
+    margin: 2.5px 0 3.5px 0;
+    font-size: 7.7pt;
+    line-height: 1.18;
   }}
   th, td {{
     border: 0.6px solid #c9ccc3;
-    padding: 3.5px 5px;
+    padding: 2px 3.5px;
     text-align: left;
     vertical-align: top;
   }}
@@ -125,18 +125,18 @@ def build_html(commit_sha: str, repo_url: str, tests_summary: str) -> str:
     break-inside: avoid;
   }}
   .decision {{
-    margin-bottom: 7px;
+    margin-bottom: 5px;
     break-inside: avoid;
   }}
   .decision strong {{
     color: #111210;
   }}
   .meta-footer {{
-    margin-top: 8px;
-    padding-top: 4px;
+    margin-top: 6px;
+    padding-top: 3px;
     border-top: 0.6px solid #d7dad2;
     font-family: "SF Mono", Menlo, ui-monospace, monospace;
-    font-size: 7.5pt;
+    font-size: 7.2pt;
     color: #5a5d55;
     display: flex;
     justify-content: space-between;
@@ -144,17 +144,19 @@ def build_html(commit_sha: str, repo_url: str, tests_summary: str) -> str:
   .note-grid {{
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-top: 4px;
+    gap: 5px;
+    margin-top: 3px;
   }}
   .note-card {{
     border: 0.6px solid #c9ccc3;
-    padding: 5.5px 7px;
+    padding: 4px 6px;
+    font-size: 8.2pt;
+    line-height: 1.24;
     break-inside: avoid;
   }}
   .note-card h3 {{
-    margin: 0 0 3px 0;
-    font-size: 8.7pt;
+    margin: 0 0 2px 0;
+    font-size: 8.4pt;
     font-weight: 700;
   }}
 </style>
@@ -169,76 +171,64 @@ def build_html(commit_sha: str, repo_url: str, tests_summary: str) -> str:
 
   <h2>1. What it is</h2>
   <p>
-    When presenting slides, teaching, or demonstrating software away from the keyboard, reaching back for the trackpad
-    breaks flow. AirPilot adds an optional, local-only hand-gesture input method using the MacBook camera already built
-    into the machine. It tracks one hand in real time, runs every decision through temporal stability and an explicit
-    finite state machine, and defaults to Simulation Mode so no accidental key press or click can happen at launch.
-    It is not faster than a trackpad, and it makes no medical or assistive-device claims.
+    Presenting or teaching away from the keyboard makes reaching for the trackpad awkward. AirPilot adds an optional,
+    local-only hand-gesture input using the built-in MacBook camera, tracking one hand through an explicit state machine
+    and defaulting to Simulation Mode so no accidental clicks or slide changes occur at launch. It is not faster than a
+    trackpad and makes no medical or assistive-device claims.
   </p>
 
   <h2>2. How it works end to end</h2>
   <ol>
     <li>
-      <strong>Frame acquisition (<code>LandmarkSource</code>):</strong> Three sources emit the exact same
-      <code>LandmarkFrame</code> contract (21 normalized mirrored landmarks, timestamp in ms, FPS):
-      <code>CameraManager</code> (OpenCV <code>CAP_AVFOUNDATION</code>, 640×480 @ 30 fps target, horizontal flip,
-      JPEG preview buffer served over <code>/preview.mjpg</code>), <code>ReplaySource</code> (JSON sequence @ 24 fps),
-      and <code>SyntheticSource</code> (scripted test scenarios).
+      <strong>Acquisition (<code>LandmarkSource</code>):</strong> <code>CameraManager</code>
+      (<code>CAP_AVFOUNDATION</code>, 640×480 @ 30 fps target, mirrored, JPEG preview on <code>/preview.mjpg</code>),
+      <code>ReplaySource</code> (JSON @ 24 fps), and <code>SyntheticSource</code> all emit the same 21-landmark
+      <code>LandmarkFrame</code> contract.
     </li>
     <li>
-      <strong>Hand tracking (<code>HandTracker</code>):</strong> On camera frames, MediaPipe 1.5.0
-      <code>HandLandmarker</code> runs asynchronously in <code>LIVE_STREAM</code> mode (<code>num_hands=1</code>,
-      detection/presence/tracking confidence <code>0.5</code>) using the official float16 model verified by SHA-256
-      (<code>fbc2a30080…</code>). Pending latency map is capped at 8 entries and timestamps strictly increase.
+      <strong>Tracking (<code>HandTracker</code>):</strong> MediaPipe 1.5.0 <code>HandLandmarker</code> in
+      <code>LIVE_STREAM</code> mode (<code>num_hands=1</code>, confidences <code>0.5</code>), SHA-256 verified float16
+      model (<code>fbc2a30080…</code>), bounded pending latency map (max 8), strictly increasing timestamps.
     </li>
     <li>
-      <strong>Geometric features (<code>gesture_features.py</code>):</strong> Every distance is divided by
-      <strong>palm size</strong> <code>dist(wrist[0], middle_mcp[9])</code> (floored at <code>1e-4</code>) for
-      camera-distance invariance. Non-thumb finger extension requires both
+      <strong>Features (<code>gesture_features.py</code>):</strong> Distances divide by palm size
+      <code>dist(wrist[0], middle_mcp[9])</code> (floor <code>1e-4</code>). Fingers require
       <code>dist(tip, wrist) &gt; 1.12 × dist(pip, wrist)</code> and <code>dist(tip, mcp) &gt; 0.62 × palm_size</code>.
-      Thumb extension checks spread from pinky MCP and index MCP.
+      Thumb checks spread from pinky and index MCPs.
     </li>
     <li>
-      <strong>Classification, hysteresis &amp; swipes (<code>gesture_recognizer.py</code>):</strong> Closed fist is
-      checked <em>before</em> pinch so curled fingers never trigger clicks. Static poses require consecutive-frame
-      stability (<code>POINT: 3</code>, <code>PINCH: 3</code>, <code>TWO_FINGER: 4</code>, <code>OPEN_PALM: 4</code>,
-      <code>CLOSED_FIST: 4</code>). Pinch uses hysteresis: enter <code>&lt; 0.34</code>, exit <code>&gt; 0.44</code> for
-      2 consecutive frames. Swipes evaluate a 40-sample palm-center ring buffer over <code>140..620 ms</code>, requiring
-      <code>|Δx|/palm_size ≥ 0.70</code> and <code>|Δx| ≥ 1.6×|Δy|</code>, suppressed during pinch or two-finger scroll,
-      with a <code>650 ms</code> post-swipe lockout.
+      <strong>Classifier (<code>gesture_recognizer.py</code>):</strong> Closed fist is checked before pinch. Stability
+      counts: <code>POINT:3</code>, <code>PINCH:3</code>, <code>TWO_FINGER:4</code>, <code>OPEN_PALM:4</code>,
+      <code>CLOSED_FIST:4</code>. Pinch hysteresis: enter <code>&lt;0.34</code>, exit <code>&gt;0.44</code> for 2 frames.
+      Swipes scan a 40-sample buffer over <code>140..620 ms</code> (<code>|Δx|/palm_size ≥ 0.70</code>,
+      <code>|Δx| ≥ 1.6×|Δy|</code>), locked out for <code>650 ms</code> and suppressed during pinch or scroll.
     </li>
     <li>
-      <strong>Finite state machine (<code>gesture_state_machine.py</code>):</strong> Six states:
-      <code>DISARMED</code>, <code>IDLE</code>, <code>POINTING</code>, <code>PINCH_HELD</code>, <code>SCROLLING</code>,
-      and <code>COOLDOWN</code>. Absent hands reset filters after <code>250 ms</code>. Pointer coordinates pass through
-      calibration clamping (default <code>[0.18..0.82]</code>, min span <code>0.20</code>) and a 2D One Euro Filter
-      (<code>min_cutoff=1.35</code>, <code>beta=0.08</code>, <code>d_cutoff=1.0</code>). <code>PINCH_HELD</code> is
-      checked before cooldown expiration so a held pinch emits at most one click and freezes pointer drift until release;
-      release triggers a settling cooldown of <code>max(200, cooldown_ms // 3)</code>. Swipes set cooldown
-      <code>cooldown_ms</code> (default <code>750 ms</code>). Two-finger scroll anchors palm Y with a <code>0.015</code>
-      deadzone and emits <code>-Δy × 42.0 × scroll_sensitivity</code>.
+      <strong>State machine (<code>gesture_state_machine.py</code>):</strong> States <code>DISARMED</code>,
+      <code>IDLE</code>, <code>POINTING</code>, <code>PINCH_HELD</code>, <code>SCROLLING</code>, <code>COOLDOWN</code>.
+      Absent hands reset filters after <code>250 ms</code>. Pointers clamp to calibration zone (default
+      <code>[0.18..0.82]</code>, min span <code>0.20</code>) and pass One Euro Filter
+      (<code>min_cutoff=1.35</code>, <code>beta=0.08</code>, <code>d_cutoff=1.0</code>). <code>PINCH_HELD</code> runs
+      before cooldown check so held pinches emit once and freeze cursor; release cools down
+      <code>max(200, cooldown_ms//3)</code>. Swipes cool down <code>cooldown_ms</code> (default <code>750 ms</code>).
+      Scroll uses <code>0.015</code> deadzone and <code>-Δy × 42 × scroll_sensitivity</code>.
     </li>
     <li>
-      <strong>Safety choke point (<code>action_router.py</code>) &amp; UI transport:</strong>
-      <code>ActionRouter</code> invokes <code>MacOSQuartzAdapter</code> (<code>CGEventPost</code> on
-      <code>kCGHIDEventTap</code>) only when <code>armed=True</code>, <code>control_mode=live</code>, and the individual
-      action toggle is enabled. Denied Accessibility immediately disarms Live Control back to Simulation Mode.
-      <code>SettingsService</code> always boots with <code>control_mode="simulation"</code>. The FastAPI server binds
-      to <code>127.0.0.1</code>, checks WebSocket origins, validates <code>ClientCommand</code> with
-      <code>extra="forbid"</code>, and broadcasts typed v1 JSON events to the React canvas overlay.
+      <strong>Safety &amp; transport (<code>action_router.py</code>):</strong> <code>MacOSQuartzAdapter</code>
+      (<code>CGEventPost</code>) runs only when <code>armed</code>, <code>control_mode=live</code>, and action is
+      enabled. Denied Accessibility disarms back to Simulation. <code>SettingsService</code> boots into Simulation.
+      FastAPI binds <code>127.0.0.1</code>, checks WS origin, validates <code>ClientCommand</code>
+      (<code>extra="forbid"</code>), and streams v1 JSON events to the React canvas overlay.
     </li>
   </ol>
 
   <div class="worked-box">
-    <strong>Worked example (pointer mapping + swipe threshold):</strong>
-    Suppose palm size is <code>0.16</code> (normalized frame width) and the user sweeps right from
-    <code>x=0.32</code> to <code>x=0.46</code> with <code>Δy=0.03</code> in <code>280 ms</code>.
-    Then <code>|Δx|/palm_size = 0.14 / 0.16 = 0.875 ≥ 0.70</code>, duration <code>280 ms ∈ [140, 620]</code>,
-    and horizontal dominance <code>0.14 / 0.03 = 4.67 ≥ 1.6</code> → emits <code>SWIPE_RIGHT</code> (Next slide),
-    clears the ring buffer, starts <code>650 ms</code> recognizer lockout and <code>750 ms</code> FSM cooldown.
-    For pointing at raw fingertip <code>(0.66, 0.50)</code> with default zone <code>[0.18, 0.82]</code> and
-    sensitivity <code>1.15</code>: <code>norm_x = (0.66 - 0.18) / 0.64 = 0.75</code>;
-    <code>scaled_x = clamp(0.5 + (0.75 - 0.5) × 1.15, 0, 1) = 0.7875</code>.
+    <strong>Worked example:</strong> Palm size <code>0.16</code>, hand sweeps <code>x: 0.32 → 0.46</code>,
+    <code>Δy=0.03</code> in <code>280 ms</code>: <code>|Δx|/palm=0.875 ≥ 0.70</code>, duration
+    <code>280 ∈ [140,620]</code>, dominance <code>4.67 ≥ 1.6</code> → <code>SWIPE_RIGHT</code> (Next slide), clears
+    buffer, starts <code>650 ms</code> lockout + <code>750 ms</code> cooldown. Fingertip <code>(0.66, 0.50)</code> in
+    zone <code>[0.18, 0.82]</code> at sensitivity <code>1.15</code>:
+    <code>norm_x=(0.66−0.18)/0.64=0.75</code> → <code>clamp(0.5+(0.75−0.5)×1.15, 0, 1)=0.7875</code>.
   </div>
 
   <h2>3. Stack</h2>
@@ -287,9 +277,9 @@ def build_html(commit_sha: str, repo_url: str, tests_summary: str) -> str:
         <td>Direct OS API with typed failure states; avoids <code>osascript</code> Automation grants.</td>
       </tr>
       <tr>
-        <td><strong>React 19 + TS + Vite + Tailwind</strong></td>
+        <td><strong>React 18 + TS + Vite + Tailwind</strong></td>
         <td>Motion Instrument UI, canvas overlay, responsive layout.</td>
-        <td>Fast static build mounted by FastAPI; crisp vector skeleton over MJPEG.</td>
+        <td>Static build served by FastAPI; crisp vector skeleton over MJPEG.</td>
       </tr>
       <tr>
         <td><strong>lucide-react</strong></td>
@@ -320,34 +310,26 @@ def build_html(commit_sha: str, repo_url: str, tests_summary: str) -> str:
 
   <div class="decision">
     <strong>One Euro Filter over moving average or Kalman filter.</strong>
-    Webcam landmarks jitter when a hand hovers still, yet presenters expect quick pointer response when sweeping across
-    a slide. A fixed moving average forces a bad compromise—either shaky stillness or sluggish fast moves—while a full
-    2D Kalman filter adds covariance matrices to tune. The One Euro Filter adapts its cutoff frequency directly to
-    smoothed fingertip velocity (<code>cutoff = min_cutoff + beta × |edx|</code>), damping small tremor when still and
-    tracking fast motion tightly. Whenever the hand disappears or a pinch clicks, filter state resets so re-entry never
-    snaps across the screen.
+    Moving averages trade jitter against lag; Kalman filters add covariance matrices to tune. One Euro scales cutoff
+    with speed (<code>cutoff = min_cutoff + beta × |edx|</code>), damping tremor when still while staying responsive on
+    fast moves. It resets on hand exit or click so re-entry never snaps across the screen.
   </div>
 
   <div class="decision">
-    <strong>Explicit state machine that prevents double fires and held-pinch clicks.</strong>
-    An early test caught a subtle bug: setting cooldown on the pinch press edge caused the generic cooldown check to
-    overwrite <code>PINCH_HELD</code>, so holding a pinch past the cooldown window would have dropped to
-    <code>IDLE</code> and clicked a second time. Checking <code>PINCH_HELD</code> <em>before</em> cooldown expiration
-    fixes that structurally: a pinch emits exactly one click on entry, freezes pointer updates while held, and enters
-    the bounce-settlement cooldown only after two consecutive release frames above <code>0.44</code>. Similarly, closed
-    fist is classified before pinch so folded fingers never trigger a click, and a completed swipe clears the position
-    ring buffer plus arms both a <code>650 ms</code> recognizer lockout and a <code>750 ms</code> FSM cooldown.
+    <strong>State machine order preventing double clicks and double swipes.</strong>
+    Unit tests caught a real bug: setting cooldown on pinch press let the generic cooldown check overwrite
+    <code>PINCH_HELD</code>, causing a held pinch to double-click after cooldown expired. Evaluating
+    <code>PINCH_HELD</code> <em>first</em> guarantees one click per press, freezes pointer drift while held, and runs
+    the settling cooldown only after two release frames above <code>0.44</code>. Closed fist checks before pinch, and
+    swipes clear the buffer plus arm a <code>650 ms</code> lockout and <code>750 ms</code> FSM cooldown.
   </div>
 
   <div class="decision">
-    <strong>MJPEG preview + WebSocket telemetry + zero-permission replay source.</strong>
-    Sending base64 JPEGs inside WebSocket frames bloats payloads, mixes bulky video with latency-sensitive gesture
-    events, and bakes blurry overlays into the image. Serving <code>/preview.mjpg</code> directly into an
-    <code>&lt;img&gt;</code> element and streaming compact JSON landmarks over <code>/ws</code> keeps overlays crisp on
-    a scaled <code>&lt;canvas&gt;</code>. Putting <code>CameraSource</code>, <code>ReplaySource</code>, and
-    <code>SyntheticSource</code> behind one <code>LandmarkFrame</code> interface meant the entire gesture pipeline,
-    safety router, WebSocket lifecycle, and Motion Instrument UI could be built and tested deterministically with zero
-    camera permissions—while labeling the active source plainly so a replay screen cannot pass as live tracking.
+    <strong>MJPEG preview + WebSocket JSON + zero-permission replay source.</strong>
+    Base64 JPEGs inside WebSockets bloat payloads and bake blurry overlays. Serving <code>/preview.mjpg</code> to an
+    <code>&lt;img&gt;</code> and streaming compact JSON landmarks over <code>/ws</code> keeps overlays crisp on a scaled
+    <code>&lt;canvas&gt;</code>. Sharing one <code>LandmarkFrame</code> interface across Camera, Replay, and Synthetic
+    sources lets the gesture engine, router, and UI run and test with zero permissions while clearly labeling active source.
   </div>
 
   <h2>5. Product surface &amp; safety contract</h2>
@@ -540,8 +522,9 @@ def main() -> int:
         print(f"ERROR: Chrome not found at {CHROME}", file=sys.stderr)
         return 1
 
-    html_path = args.output.with_suffix(".html")
-    args.output.parent.mkdir(parents=True, exist_ok=True)
+    out_pdf = args.output.resolve()
+    html_path = out_pdf.with_suffix(".html")
+    out_pdf.parent.mkdir(parents=True, exist_ok=True)
     html_path.write_text(
         build_html(args.commit, args.repo_url, args.tests_summary),
         encoding="utf-8",
@@ -554,7 +537,7 @@ def main() -> int:
                 "--headless",
                 "--disable-gpu",
                 "--no-pdf-header-footer",
-                f"--print-to-pdf={args.output}",
+                f"--print-to-pdf={out_pdf}",
                 html_path.as_uri(),
             ],
             check=True,
@@ -564,9 +547,9 @@ def main() -> int:
     finally:
         html_path.unlink(missing_ok=True)
 
-    print(f"Wrote {args.output} ({args.output.stat().st_size} bytes)")
+    print(f"Wrote {out_pdf} ({out_pdf.stat().st_size} bytes)")
     if args.preview_dir is not None:
-        pages = render_pdf_to_pngs(args.output, args.preview_dir)
+        pages = render_pdf_to_pngs(out_pdf, args.preview_dir)
         print(f"PDF page count: {pages}")
         if pages != 2:
             print(f"ERROR: expected exactly 2 pages, got {pages}", file=sys.stderr)

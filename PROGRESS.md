@@ -19,21 +19,22 @@ Updated continuously so work can resume cleanly across sessions.
 - [x] Frontend Motion Instrument UI (`frontend/**`): AppShell, LiveStage (9 distinct visual states + sharp canvas overlay + conditional MJPEG preview), SessionControls, GestureStatus, ActionFeedback, ModeSelector, CalibrationPanel, GestureMapping, SensitivitySettings (collapsed Diagnostics), ConnectionAndPermissionStatus.
 - [x] Scripts & CI: `scripts/download_model.py`, `scripts/run.py`, `scripts/record_replay.py`, `scripts/build_report_pdf.py`, `.github/workflows/ci.yml`.
 - [x] Verification: `ruff check` passed, `mypy backend` clean (16 files), `pytest` **45/45 passed**, `tsc --noEmit` passed, `vitest --run` **6/6 passed**, `vite build` clean.
-- [x] Adversarial fixes caught by tests & screenshot review: closed fist never misclassified as pinch; pinch release clears stable pose immediately; post-swipe lockout prevents double-swipe inside one stroke; FSM checks `PINCH_HELD` before generic cooldown so held pinch never double-clicks; swipe suppressed while scrolling; scroll log throttled in event strip; `GestureMapping` corrected so Presenter Highlight maps to `Pinch` (matching FSM) instead of `Open palm`; custom rounded slider knobs; instant hardware-style finger/pinch LED updates; `prefers-reduced-motion` covers spinner too.
+- [x] Adversarial fixes caught by tests & screenshot review: closed fist never misclassified as pinch; pinch release clears stable pose immediately; post-swipe lockout prevents double-swipe inside one stroke; FSM checks `PINCH_HELD` before generic cooldown so held pinch never double-clicks; swipe suppressed while scrolling; scroll log throttled in event strip; `GestureMapping` corrected so Presenter Highlight maps to `Pinch` (matching FSM) instead of `Open palm`; custom rounded acid-lime slider knobs; instant hardware-style finger/pinch LED updates; `prefers-reduced-motion` covers spinner too; replay fixture prep move smoothed so each cycle fires exactly one Next slide, one Previous slide, and one Highlight pulse.
+- [x] Screenshots captured and visually inspected from running app (`docs/screenshots/presenter-1440x900.png`, `docs/screenshots/presenter-860x720.png`).
+- [x] Exact 2-page A4 PDF report generated and visually inspected (`docs/AirPilot_Report.pdf`, 2 pages verified via Quartz PDFKit).
 - [x] Docs: `README.md`, `PROJECT_PLAN.md`, `ARCHITECTURE.md`, `TESTING.md`, `KNOWN_ISSUES.md`, `docs/PERMISSIONS.md`, `docs/REFERENCES.md`, `docs/adr/0001-*.md`, `docs/adr/0002-*.md`.
 
 ## In Progress
 
-- [ ] Final screenshot refresh, 2-page A4 PDF report generation & visual page check, clean-clone run test, and `v1.0.0` release tag.
+- [ ] Final commit/push of screenshots, PDF report, and README update; physical MacBook camera check by owner.
 
 ## Next Actions
 
-1. Restart server on fresh commit, verify `/health` + served asset hash `index-DUx25gGW.js`, capture final screenshots.
-2. Run `scripts/build_report_pdf.py` at current commit SHA and visually inspect both rendered PNG pages.
-3. Verify clean-clone instructions inside a temp directory.
-4. Commit final screenshots/PDF/docs, push to `airpilot/main`, tag `v1.0.0`, and verify with `git ls-remote`.
-5. Ask the owner for the physical MacBook camera check (one action at a time).
+1. Ask owner to grant Camera permission and run the physical MacBook Air camera + Live Control checklist from `TESTING.md` (one action at a time).
+2. Measure real-hand FPS and update `README.md` / `KNOWN_ISSUES.md`.
+3. Optionally record a real landmark-only replay fixture using `scripts/record_replay.py`.
+4. Tag `v1.0.0` only after physical camera & Live Control checks pass.
 
 ## Last Verified Commit
 
-`a85205d4de73c1c689cfa9e8699813031fbd18c1` (backend checkpoint; updating with frontend checkpoint below).
+`ddd2c7c117d5e66e726a7c897d1b7c2127f84886` (code commit documented in `docs/AirPilot_Report.pdf`).
