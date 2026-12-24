@@ -1,0 +1,32 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Models and local runtime artifacts
+models/*.task
+models/*.tflite
+logs/
+*.log
+*.patch
+recordings/
+local_settings.json
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Environment / secrets (AirPilot uses none, kept here as defense in depth)
+.env
+.env.*
+!.env.example

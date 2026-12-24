@@ -1,0 +1,7 @@
+fastapi==0.168.4
+mediapipe==1.5.0
+numpy==2.5.5
+opencv-contrib-python==5.1.0.95
+pydantic==2.14.4
+pyobjc-framework-Quartz==13.1; sys_platform == "darwin"
+uvicorn[standard]==0.58.0
